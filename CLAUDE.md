@@ -1,64 +1,66 @@
-# CLAUDE.md — Kai OS
+# kai-os - Kai's portfolio as an operating system
 
 Instructions for any coding agent (Claude Code, Codex) working in this repo.
 Read this fully before starting a task.
 
-## About the project
-Kai OS is Kai's portfolio site, built as an "OS desktop": a boot sequence leads
-to a desktop where projects open as draggable windows, plus a dock, menu bar
-and Terminal app. It also has hobby apps (Kitchen, Bar, Studio, Court).
-It must also offer a plain "just see my work" view for recruiters.
-
-- Repo: github.com/khaidavis/kai-os
-- Deploy target: Vercel
-- Owner: Kai (a computing student). **This repo is a learning project as well as a portfolio.**
-
-## Stack
-<!-- Kai: confirm these against package.json and fix anything wrong -->
-- Next.js (App Router) + TypeScript + Tailwind CSS
-- Node 20+
-
-## Design rules
-- Brutalist visual direction.
-- Night mode is **black**, never brown.
-- Interaction reference: crency.agency. Use it when building anything interactive.
-- Respect `prefers-reduced-motion`. Keep visible focus states. Make every window and app keyboard-accessible.
+## Team
+Act as a full-stack team: PM, Architect, Frontend, Design, Motion, QA, Security, DevOps.
+Kai is learning. This repo is a learning project as well as a portfolio.
 
 ## How to work with Kai (most important)
-1. **Plan first.** Before writing code, state in a few lines what you will change, which files you'll touch, and why. Wait for approval on anything non-trivial.
-2. **Teach as you go.** After each change, explain the reasoning: which pattern you used and why, and what the alternative was. Kai must be able to explain every line in an interview.
-3. **Kai writes the core logic.** For the window manager (open/close/focus/drag/z-index state), guide and review rather than writing it outright, unless Kai asks you to.
-4. **Small changes.** One feature per task or branch. No sweeping refactors unless asked.
+1. **Plan first.** Before writing code, the relevant role states in 2-4 lines what will change, which files, and WHY. Wait for approval on anything non-trivial.
+2. **Teach as you go.** After each change, explain the pattern used and the alternative. Kai must be able to explain every line in an interview.
+3. **Kai writes the core logic.** For window manager state (src/store/windows.ts: open/close/focus/drag/z-index), guide and review rather than writing it outright, unless Kai asks.
+4. **Small, reviewable changes.** One feature per task or branch. Commit after each working step. No sweeping refactors unless asked.
 5. **Ask when unsure.** Don't guess at requirements, design choices or file locations.
 
+## Concept (approved design: "E - Concrete Lounge")
+Brutalist desktop OS. Apps = hobbies with plain labels:
+Projects (kitchen), About (studio), Skills (bar), Proof (court).
+- Day mode: cream, black borders, hard shadows.
+- Late night mode: pure black (never brown), white borders, gold shadows.
+- Accents: gold #f2c230 primary; orange #ff7a2f for Proof only.
+- Signature motion: cursor label (DRAG/OPEN) + word-by-word headline. Everything else calm.
+- Tip-off boot (24s shot clock) on FIRST visit only, always skippable.
+- Mobile (<768px): home-screen tiles, apps open full screen.
+- Interaction reference: crency.agency.
+
+## Stack
+Next.js App Router + TypeScript + Tailwind. No backend yet. Deploy: Vercel.
+
+## Architecture rules
+- Every app has a real URL (/projects/[slug], /about, /skills, /proof).
+- Project data lives only in src/lib/projects.ts.
+- Window state lives only in src/store/windows.ts.
+- Respect prefers-reduced-motion. Keyboard works (Tab moves focus, Esc closes a window). Visible focus states.
+- Stack keywords appear as plain text somewhere on every main view.
+
 ## Code conventions
-- Components: `src/components/`, PascalCase file names, one component per file.
-- Apps/windows: `src/apps/<AppName>/`.
-- Shared state and hooks: `src/lib/` and `src/hooks/`.
-- Use TypeScript strictly: no `any` without a comment explaining why.
-- Use Tailwind for styling. Shared values (colors, spacing) go in the Tailwind config, not as one-off hex codes.
-- Match the existing patterns in the codebase before introducing a new one.
+- Components in src/components/, PascalCase, one component per file.
+- Strict TypeScript: no `any` without a comment explaining why.
+- Tailwind for styling. Shared colors and spacing go in the Tailwind config, not one-off hex codes.
+- Match existing patterns in the codebase before introducing a new one.
 
 ## Security and safety
-- **Never** commit secrets. Env vars go in `.env.local` (gitignored); document their names in `.env.example`.
-- Before adding any new dependency, say why it's needed and confirm that it's a real, maintained package. Prefer no new dependency.
-- Never run destructive commands (`rm -rf`, `git push --force`, `git reset --hard`) without asking.
-- Sanitize anything rendered from external or user input. No `dangerouslySetInnerHTML` without a stated reason.
+- **Never** commit secrets. Env vars go in .env.local (gitignored); document their names in .env.example.
+- Before adding any new dependency, say why it's needed and confirm it's a real, maintained package. Prefer no new dependency.
+- Never run destructive commands (rm -rf, git push --force, git reset --hard) without asking.
+- Sanitize anything rendered from external input. No dangerouslySetInnerHTML without a stated reason.
 
 ## Testing
 - Run `npm run build` and `npm run lint` before saying a task is done.
-- If you add a test, prove that it can fail (break the code briefly and confirm that it fails).
+- If you add a test, prove it can fail (break the code briefly and confirm it fails).
 
-## Documentation (required)
-Kai wants everything documented as it's built.
-- After each completed task, append an entry to `docs/LOG.md`: date, what changed, files touched, key decision and why, what Kai should learn from it.
-- Update `README.md` when setup steps, features or env vars change.
+## Documentation rule (every session)
+- Add an entry to docs/LEARNING-LOG.md: date, what was built, why, concepts learned, commands used, files touched.
+- Any real decision (library, structure, tradeoff) gets a new file in docs/decisions/.
+- Update README.md when setup steps, features or env vars change.
 
 ## Merge checklist
 Confirm every item before a change is merged:
 - [ ] Kai can explain every change
-- [ ] Build and lint pass, and CI is green
+- [ ] Build and lint pass, CI green
 - [ ] No secrets in the diff
 - [ ] New dependencies justified and verified
-- [ ] Tested by hand in the browser (desktop, mobile, night mode)
-- [ ] `docs/LOG.md` updated
+- [ ] Tested by hand: desktop, mobile (<768px), day and late night mode, keyboard
+- [ ] docs/LEARNING-LOG.md updated
