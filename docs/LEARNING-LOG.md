@@ -60,3 +60,32 @@
 - projects.ts (data file), then the Window component
 
 “Union types + optional fields (?) — TypeScript catches bad data before runtime.”
+## Session 3 - 2026-12-18 - Recruiter work page
+
+**Built**
+- Added `/work`, a direct recruiter view of projects, skills, and contact links
+- Added a desktop menu link to `/work`
+- Moved skills and contact links into `src/lib/portfolio.ts` for use by the page and desktop apps
+- Added page and Open Graph metadata; removed links to the missing resume and placeholder LinkedIn page
+
+**Why**
+- Recruiters can scan the work without using the desktop interaction model
+- Shared data keeps the Skills and About apps consistent with `/work`
+- Metadata helps browsers and link previews describe the page before it is opened
+
+**Concepts learned**
+- App Router pages can export a server-side Metadata object for title, description, and Open Graph tags
+- A shared typed data module keeps multiple views consistent without duplicating content
+- Use only links to real resources; a missing PDF or placeholder profile is a broken contact path
+
+**Files touched**
+- `src/lib/portfolio.ts`, `src/app/work/page.tsx`
+- `src/components/apps/SkillsApp.tsx`, `src/components/apps/AboutApp.tsx`
+- `src/components/os/MenuBar.tsx`, `README.md`
+- `docs/LEARNING-LOG.md`, `docs/decisions/0004-shared-portfolio-data.md`
+
+**Key decision**
+- Keep projects in `projects.ts`; put skills and contact details together in `portfolio.ts`, because they describe Kai and appear in multiple views.
+
+**Next**
+- Check `/work` by keyboard, at mobile width, and in night mode; verify project and contact links.

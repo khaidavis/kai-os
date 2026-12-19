@@ -10,7 +10,7 @@ export default function MenuBar() {
         <span className="hidden items-center px-[22px] sm:flex">Kai · Software developer · Jamaica</span>
       </div>
       <div className="flex items-stretch">
-        <a href="/resume.pdf" className="flex items-center border-l-[3px] border-line px-[18px]">RESUME</a>
+        <a href="/work" className="flex items-center border-l-[3px] border-line px-[18px]">JUST SEE MY WORK</a>
         <ThemeToggle />
       </div>
     </header>
