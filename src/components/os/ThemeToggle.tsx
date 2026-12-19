@@ -1,17 +1,32 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribeToTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.dataset.theme === "night";
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 export default function ThemeToggle() {
-  const [night, setNight] = useState(false);
-
-  // Read what the head script already set
-  useEffect(() => {
-    setNight(document.documentElement.dataset.theme === "night");
-  }, []);
+  const night = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   function toggle() {
     const next = !night;
-    setNight(next);
     if (next) document.documentElement.dataset.theme = "night";
     else delete document.documentElement.dataset.theme;
     try { localStorage.setItem("theme", next ? "night" : "day"); } catch {}
