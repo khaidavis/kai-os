@@ -11,6 +11,7 @@ export default function MenuBar() {
       </div>
       <div className="flex items-stretch">
         <a href="/work" className="flex items-center border-l-[3px] border-line px-[18px]">JUST SEE MY WORK</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center border-l-[3px] border-line px-[18px]">RESUME</a>
         <ThemeToggle />
       </div>
     </header>

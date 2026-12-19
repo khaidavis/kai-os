@@ -18,4 +18,5 @@ export type ContactLink = {
 
 export const contactLinks: ContactLink[] = [
   { label: "GitHub", href: "https://github.com/khaidavis" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/khaliyah-davis-7604a2301" },
 ];

@@ -70,6 +70,9 @@ export default function WorkPage() {
         <h2 id="contact-title" className="font-mono text-sm font-bold tracking-widest">CONTACT</h2>
         <p className="mt-2">Find me here:</p>
         <div className="mt-3 flex flex-wrap gap-4 font-mono font-bold">
+          <a className="underline decoration-2 underline-offset-4" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            RESUME ↗
+          </a>
           {contactLinks.map((contact) => (
             <a key={contact.label} className="underline decoration-2 underline-offset-4" href={contact.href} target="_blank" rel="noopener noreferrer">
               {contact.label.toUpperCase()} ↗
