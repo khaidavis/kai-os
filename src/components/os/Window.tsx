@@ -45,10 +45,6 @@ export default function Window({ id, title, width, children }: Props) {
         focus(id);
         setUrl(pathFor(id, projectSlug));
       }}
-      onClick={() => {
-            close(id);
-            if (window.location.pathname === pathFor(id, projectSlug)) setUrl("/");
-      }}     
       style={{ left: win.x, top: win.y, zIndex: win.z, width }}
       className="absolute border-[3px] border-line bg-panel shadow-[10px_10px_0_var(--shadow)] outline-none"
     >
@@ -62,7 +58,10 @@ export default function Window({ id, title, width, children }: Props) {
         <span>{title}</span>
         <button
           data-cursor="CLOSE"
-          onClick={() => close(id)}
+          onClick={() => {
+            close(id);
+            if (window.location.pathname === pathFor(id, projectSlug)) setUrl("/");
+          }}
           aria-label={`Close ${title}`}
           className="h-7 w-7 border-2 border-line bg-panel font-bold"
         >
